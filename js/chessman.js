@@ -234,7 +234,7 @@ export class PlayerChessman_1 extends Board {
                 }
             }
             if (Object.keys(list1).length !== 0) {
-                check_box = {...list1}
+                check_box = { ...list1 }
             }
             if (encounter === 2) {
                 return [{}, true]
@@ -355,15 +355,15 @@ export class PlayerChessman_1 extends Board {
                 return [5, 7]
             } else if (enemy[0] === row + 2 && enemy[1] === col + 3) {
                 return [8]
-            } else if (enemy[0] === row - 3 && enemy[1] === col - 2) {
+            } else if (enemy[0] === row + 3 && enemy[1] === col - 2) {
                 return [6]
-            } else if (enemy[0] === row - 3 && enemy[1] === col - 1) {
+            } else if (enemy[0] === row + 3 && enemy[1] === col - 1) {
                 return [7]
-            } else if (enemy[0] === row - 3 && enemy[1] === col) {
+            } else if (enemy[0] === row + 3 && enemy[1] === col) {
                 return [6, 8]
-            } else if (enemy[0] === row - 3 && enemy[1] === col + 1) {
+            } else if (enemy[0] === row + 3 && enemy[1] === col + 1) {
                 return [7]
-            } else if (enemy[0] === row - 3 && enemy[1] === col + 2) {
+            } else if (enemy[0] === row + 3 && enemy[1] === col + 2) {
                 return [8]
             }
         } else if (this.matrix[enemy[0]][enemy[1]] === 9) {
@@ -582,9 +582,9 @@ export class PlayerChessman_1 extends Board {
             if (enemy[0] === row - 1 && enemy[1] === col - 1) {
                 if (this.matrix[row][col - 1] !== 0 && this.matrix[row - 1][col] !== 0) {
                     return [2, 4]
-                } else if (this.matrix[row - 1][col] !== 0) {
+                } else if (this.matrix[row][col - 1] === 0 && this.matrix[row - 1][col] !== 0) {
                     return [2, 4, 6]
-                } else if (this.matrix[row][col - 1] !== 0) {
+                } else if (this.matrix[row][col - 1] !== 0 && this.matrix[row - 1][col] === 0) {
                     return [2, 3, 4]
                 } else {
                     return [2, 3, 4, 6]
@@ -594,9 +594,9 @@ export class PlayerChessman_1 extends Board {
             } else if (enemy[0] === row - 1 && enemy[1] === col + 1) {
                 if (this.matrix[row][col + 1] !== 0 && this.matrix[row - 1][col] !== 0) {
                     return [2, 5]
-                } else if (this.matrix[row - 1][col] !== 0) {
+                } else if (this.matrix[row][col + 1] === 0 && this.matrix[row - 1][col] !== 0) {
                     return [2, 5, 8]
-                } else if (this.matrix[row][col + 1] !== 0) {
+                } else if (this.matrix[row][col + 1] !== 0 && this.matrix[row - 1][col] === 0) {
                     return [1, 2, 5]
                 } else {
                     return [1, 2, 5, 8]
@@ -608,9 +608,9 @@ export class PlayerChessman_1 extends Board {
             } else if (enemy[0] === row + 1 && enemy[1] === col - 1) {
                 if (this.matrix[row][col - 1] !== 0 && this.matrix[row + 1][col] !== 0) {
                     return [4, 7]
-                } else if (this.matrix[row + 1][col] !== 0) {
+                } else if (this.matrix[row][col - 1] === 0 && this.matrix[row + 1][col] !== 0) {
                     return [1, 4, 7]
-                } else if (this.matrix[row][col - 1] !== 0) {
+                } else if (this.matrix[row][col - 1] !== 0 && this.matrix[row + 1][col] === 0) {
                     return [4, 7, 8]
                 } else {
                     return [1, 4, 7, 8]
@@ -620,9 +620,9 @@ export class PlayerChessman_1 extends Board {
             } else if (enemy[0] === row + 1 && enemy[1] === col + 1) {
                 if (this.matrix[row][col + 1] !== 0 && this.matrix[row + 1][col] !== 0) {
                     return [5, 7]
-                } else if (this.matrix[row + 1][col] !== 0) {
+                } else if (this.matrix[row][col + 1] === 0 && this.matrix[row + 1][col] !== 0) {
                     return [3, 5, 7]
-                } else if (this.matrix[row][col + 1] !== 0) {
+                } else if (this.matrix[row][col + 1] !== 0 && this.matrix[row + 1][col] === 0) {
                     return [5, 6, 7]
                 } else {
                     return [3, 5, 6, 7]
@@ -678,6 +678,7 @@ export class PlayerChessman_1 extends Board {
                         }
                         if (this.matrix[row - 1][col - 1] !== 0) return [1]
                         else if (this.matrix[row][col - 1] !== 0) return [1, 4]
+
                     } else if (enemy[0] > row + 1) {
                         for (let x = row + 2; x < enemy[0]; x++) {
                             if (this.matrix[x][col - 1] !== 0) return null
@@ -715,15 +716,14 @@ export class PlayerChessman_1 extends Board {
                     }
                     return [3, 5, 8]
                 }
-
             }
         } else if (this.matrix[enemy[0]][enemy[1]] === 11) {
             if (enemy[0] === row - 1 && enemy[1] === col - 1) {
                 if (this.matrix[row - 1][col] !== 0 && this.matrix[row][col - 1] !== 0) {
                     return [2, 4, 8]
-                } else if (this.matrix[row - 1][col] !== 0) {
+                } else if (this.matrix[row - 1][col] !== 0 && this.matrix[row][col - 1] === 0) {
                     return [2, 4, 6, 8]
-                } else if (this.matrix[row][col - 1] !== 0) {
+                } else if (this.matrix[row - 1][col] === 0 && this.matrix[row][col - 1] !== 0) {
                     return [2, 3, 4, 8]
                 } else {
                     return [2, 3, 4, 6, 8]
@@ -733,9 +733,9 @@ export class PlayerChessman_1 extends Board {
             } else if (enemy[0] === row - 1 && enemy[1] === col + 1) {
                 if (this.matrix[row - 1][col] !== 0 && this.matrix[row][col + 1] !== 0) {
                     return [2, 5, 6]
-                } else if (this.matrix[row - 1][col] !== 0) {
+                } else if (this.matrix[row - 1][col] !== 0 && this.matrix[row][col + 1] === 0) {
                     return [2, 5, 6, 8]
-                } else if (this.matrix[row][col - 1] !== 0) {
+                } else if (this.matrix[row - 1][col] === 0 && this.matrix[row][col + 1] !== 0) {
                     return [1, 2, 5, 6]
                 } else {
                     return [1, 2, 5, 6, 8]
@@ -747,9 +747,9 @@ export class PlayerChessman_1 extends Board {
             } else if (enemy[0] === row + 1 && enemy[1] === col - 1) {
                 if (this.matrix[row + 1][col] !== 0 && this.matrix[row][col - 1] !== 0) {
                     return [3, 4, 7]
-                } else if (this.matrix[row + 1][col] !== 0) {
+                } else if (this.matrix[row + 1][col] !== 0 && this.matrix[row][col - 1] === 0) {
                     return [1, 3, 4, 7]
-                } else if (this.matrix[row][col - 1] !== 0) {
+                } else if (this.matrix[row + 1][col] === 0 && this.matrix[row][col - 1] !== 0) {
                     return [3, 4, 7, 8]
                 } else {
                     return [1, 3, 4, 7, 8]
@@ -759,9 +759,9 @@ export class PlayerChessman_1 extends Board {
             } else if (enemy[0] === row + 1 && enemy[1] === col + 1) {
                 if (this.matrix[row + 1][col] !== 0 && this.matrix[row][col + 1] !== 0) {
                     return [1, 5, 7]
-                } else if (this.matrix[row + 1][col] !== 0) {
+                } else if (this.matrix[row + 1][col] !== 0 && this.matrix[row][col + 1] === 0) {
                     return [1, 3, 5, 7]
-                } else if (this.matrix[row][col + 1] !== 0) {
+                } else if (this.matrix[row + 1][col] === 0 && this.matrix[row][col + 1] !== 0) {
                     return [1, 5, 6, 7]
                 } else {
                     return [1, 3, 5, 6, 7]
@@ -769,14 +769,14 @@ export class PlayerChessman_1 extends Board {
             } else if (enemy[0] === row - 2 && enemy[1] === col - 1) {
                 if (this.matrix[row - 1][col - 1] !== 0 && this.matrix[row - 1][col] !== 0) {
                     return [1, 2]
+                } else if (this.matrix[row - 1][col - 1] !== 0 && this.matrix[row - 1][col] === 0) {
+                    return [1, 2, 5]
                 } else if (this.matrix[row][col - 1] !== 0 && this.matrix[row - 1][col] !== 0) {
                     return [1, 2, 4]
-                } else if (this.matrix[row - 1][col - 1] !== 0) {
-                    return [1, 2, 5]
-                } else if (this.matrix[row - 1][col] !== 0) {
-                    return [1, 2, 4, 6]
-                } else if (this.matrix[row][col - 1] !== 0) {
+                } else if (this.matrix[row][col - 1] !== 0 && this.matrix[row - 1][col] !== 0) {
                     return [1, 2, 4, 5]
+                } else if (this.matrix[row - 1][col] !== 0 && this.matrix[row][col - 1] === 0) {
+                    return [1, 2, 4, 6]
                 } else {
                     return [1, 2, 4, 5, 6]
                 }
@@ -789,27 +789,27 @@ export class PlayerChessman_1 extends Board {
             } else if (enemy[0] === row - 2 && enemy[1] === col + 1) {
                 if (this.matrix[row - 1][col + 1] !== 0 && this.matrix[row - 1][col] !== 0) {
                     return [2, 3]
+                } else if (this.matrix[row - 1][col + 1] !== 0 && this.matrix[row - 1][col] === 0) {
+                    return [2, 3, 4]
                 } else if (this.matrix[row][col + 1] !== 0 && this.matrix[row - 1][col] !== 0) {
                     return [2, 3, 5]
-                } else if (this.matrix[row - 1][col + 1] !== 0) {
-                    return [2, 3, 4]
-                } else if (this.matrix[row - 1][col] !== 0) {
-                    return [2, 3, 5, 8]
-                } else if (this.matrix[row][col + 1] !== 0) {
+                } else if (this.matrix[row][col + 1] !== 0 && this.matrix[row - 1][col] === 0) {
                     return [2, 3, 4, 5]
+                } else if (this.matrix[row - 1][col] !== 0 && this.matrix[row][col + 1] === 0) {
+                    return [2, 3, 5, 8]
                 } else {
                     return [2, 3, 4, 5, 8]
                 }
             } else if (enemy[0] === row - 1 && enemy[1] === col - 2) {
                 if (this.matrix[row - 1][col - 1] !== 0 && this.matrix[row][col - 1] !== 0) {
                     return [1, 4]
+                } else if (this.matrix[row - 1][col - 1] !== 0 && this.matrix[row][col - 1] === 0) {
+                    return [1, 4, 7]
                 } else if (this.matrix[row - 1][col] !== 0 && this.matrix[row][col - 1] !== 0) {
                     return [1, 2, 4]
-                } else if (this.matrix[row - 1][col - 1] !== 0) {
-                    return [1, 4, 7]
-                } else if (this.matrix[row - 1][col] !== 0) {
+                } else if (this.matrix[row - 1][col] !== 0 && this.matrix[row][col - 1] === 0) {
                     return [1, 2, 4, 7]
-                } else if (this.matrix[row][col - 1] !== 0) {
+                } else if (this.matrix[row][col - 1] !== 0 && this.matrix[row - 1][col] === 0) {
                     return [1, 2, 3, 4]
                 } else {
                     return [1, 2, 3, 4, 7]
@@ -823,13 +823,13 @@ export class PlayerChessman_1 extends Board {
             } else if (enemy[0] === row + 1 && enemy[1] === col - 2) {
                 if (this.matrix[row + 1][col - 1] !== 0 && this.matrix[row][col - 1] !== 0) {
                     return [4, 6]
+                } else if (this.matrix[row + 1][col - 1] !== 0 && this.matrix[row][col - 1] === 0) {
+                    return [2, 4, 6]
                 } else if (this.matrix[row + 1][col] !== 0 && this.matrix[row][col - 1] !== 0) {
                     return [4, 6, 7]
-                } else if (this.matrix[row + 1][col - 1] !== 0) {
-                    return [2, 4, 6]
-                } else if (this.matrix[row + 1][col] !== 0) {
+                } else if (this.matrix[row + 1][col] !== 0 && this.matrix[row][col - 1] === 0) {
                     return [2, 4, 6, 7]
-                } else if (this.matrix[row][col - 1] !== 0) {
+                } else if (this.matrix[row][col - 1] !== 0 && this.matrix[row + 1][col] === 0) {
                     return [4, 6, 7, 8]
                 } else {
                     return [2, 4, 6, 7, 8]
@@ -837,13 +837,13 @@ export class PlayerChessman_1 extends Board {
             } else if (enemy[0] === row + 2 && enemy[1] === col - 1) {
                 if (this.matrix[row + 1][col - 1] !== 0 && this.matrix[row + 1][col] !== 0) {
                     return [6, 7]
+                } else if (this.matrix[row + 1][col - 1] !== 0 && this.matrix[row + 1][col] === 0) {
+                    return [5, 6, 7]
                 } else if (this.matrix[row][col - 1] !== 0 && this.matrix[row + 1][col] !== 0) {
                     return [4, 6, 7]
-                } else if (this.matrix[row + 1][col - 1] !== 0) {
-                    return [5, 6, 7]
-                } else if (this.matrix[row + 1][col] !== 0) {
+                } else if (this.matrix[row][col - 1] === 0 && this.matrix[row + 1][col] !== 0) {
                     return [1, 4, 6, 7]
-                } else if (this.matrix[row][col - 1] !== 0) {
+                } else if (this.matrix[row][col - 1] !== 0 && this.matrix[row + 1][col] === 0) {
                     return [4, 5, 6, 7]
                 } else {
                     return [1, 4, 5, 6, 7]
@@ -857,13 +857,13 @@ export class PlayerChessman_1 extends Board {
             } else if (enemy[0] === row + 2 && enemy[1] === col + 1) {
                 if (this.matrix[row + 1][col + 1] !== 0 && this.matrix[row + 1][col] !== 0) {
                     return [7, 8]
+                } else if (this.matrix[row + 1][col + 1] !== 0 && this.matrix[row + 1][col] === 0) {
+                    return [4, 7, 8]
                 } else if (this.matrix[row][col + 1] !== 0 && this.matrix[row + 1][col] !== 0) {
                     return [5, 7, 8]
-                } else if (this.matrix[row + 1][col + 1] !== 0) {
-                    return [4, 7, 8]
-                } else if (this.matrix[row + 1][col] !== 0) {
+                } else if (this.matrix[row][col + 1] === 0 && this.matrix[row + 1][col] !== 0) {
                     return [3, 5, 7, 8]
-                } else if (this.matrix[row][col + 1] !== 0) {
+                } else if (this.matrix[row][col + 1] !== 0 && this.matrix[row + 1][col] === 0) {
                     return [4, 5, 7, 8]
                 } else {
                     return [3, 4, 5, 7, 8]
@@ -871,13 +871,13 @@ export class PlayerChessman_1 extends Board {
             } else if (enemy[0] === row - 1 && enemy[1] === col + 2) {
                 if (this.matrix[row - 1][col + 1] !== 0 && this.matrix[row][col + 1] !== 0) {
                     return [3, 5]
+                } else if (this.matrix[row - 1][col + 1] !== 0 && this.matrix[row][col + 1] === 0) {
+                    return [3, 5, 7]
                 } else if (this.matrix[row - 1][col] !== 0 && this.matrix[row][col + 1] !== 0) {
                     return [2, 3, 5]
-                } else if (this.matrix[row - 1][col + 1] !== 0) {
-                    return [3, 5, 7]
-                } else if (this.matrix[row - 1][col] !== 0) {
+                } else if (this.matrix[row - 1][col] !== 0 && this.matrix[row][col + 1] === 0) {
                     return [2, 3, 5, 7]
-                } else if (this.matrix[row][col + 1] !== 0) {
+                } else if (this.matrix[row - 1][col] === 0 && this.matrix[row][col + 1] !== 0) {
                     return [1, 2, 3, 5]
                 } else {
                     return [1, 2, 3, 5, 7]
@@ -891,13 +891,13 @@ export class PlayerChessman_1 extends Board {
             } else if (enemy[0] === row + 1 && enemy[1] === col + 2) {
                 if (this.matrix[row + 1][col + 1] !== 0 && this.matrix[row][col + 1] !== 0) {
                     return [5, 8]
+                } else if (this.matrix[row + 1][col + 1] !== 0 && this.matrix[row][col + 1] === 0) {
+                    return [2, 5, 8]
                 } else if (this.matrix[row + 1][col] !== 0 && this.matrix[row][col + 1] !== 0) {
                     return [5, 7, 8]
-                } else if (this.matrix[row + 1][col + 1] !== 0) {
-                    return [2, 5, 8]
-                } else if (this.matrix[row + 1][col] !== 0) {
+                } else if (this.matrix[row + 1][col] !== 0 && this.matrix[row][col + 1] === 0) {
                     return [2, 5, 7, 8]
-                } else if (this.matrix[row][col + 1] !== 0) {
+                } else if (this.matrix[row + 1][col] === 0 && this.matrix[row][col + 1] !== 0) {
                     return [5, 6, 7, 8]
                 } else {
                     return [2, 5, 6, 7, 8]
@@ -905,14 +905,18 @@ export class PlayerChessman_1 extends Board {
             } else if (enemy[0] === row - 3 && enemy[1] === col - 1) {
                 if (this.matrix[row - 2][col - 1] !== 0 && this.matrix[row - 2][col] !== 0) {
                     return null
-                } else if (this.matrix[row - 2][col - 1] !== 0) {
+                } else if (this.matrix[row - 2][col - 1] !== 0 && this.matrix[row - 2][col] === 0) {
                     return [3]
-                } else if (this.matrix[row - 2][col] !== 0) {
+                } else if (this.matrix[row - 1][col - 1] !== 0 && this.matrix[row - 2][col] !== 0) {
                     return [1]
-                } else if (this.matrix[row - 1][col - 1] !== 0) {
+                } else if (this.matrix[row - 1][col - 1] !== 0 && this.matrix[row - 2][col] === 0) {
                     return [1, 3]
-                } else if (this.matrix[row][col - 1] !== 0) {
+                } else if (this.matrix[row][col - 1] !== 0 && this.matrix[row - 2][col] !== 0) {
+                    return [1, 4]
+                } else if (this.matrix[row][col - 1] !== 0 && this.matrix[row - 2][col] === 0) {
                     return [1, 4, 3]
+                } else if (this.matrix[row - 2][col] !== 0) {
+                    return [1, 4, 6]
                 } else {
                     return [1, 3, 4, 6]
                 }
@@ -927,28 +931,36 @@ export class PlayerChessman_1 extends Board {
             } else if (enemy[0] === row - 3 && enemy[1] === col + 1) {
                 if (this.matrix[row - 2][col + 1] !== 0 && this.matrix[row - 2][col] !== 0) {
                     return null
-                } else if (this.matrix[row - 2][col + 1] !== 0) {
+                } else if (this.matrix[row - 2][col + 1] !== 0 && this.matrix[row - 2][col] === 0) {
                     return [1]
-                } else if (this.matrix[row - 2][col] !== 0) {
+                } else if (this.matrix[row - 1][col + 1] !== 0 && this.matrix[row - 2][col] !== 0) {
                     return [3]
-                } else if (this.matrix[row - 1][col + 1] !== 0) {
+                } else if (this.matrix[row - 1][col + 1] !== 0 && this.matrix[row - 2][col] === 0) {
                     return [1, 3]
-                } else if (this.matrix[row][col + 1] !== 0) {
+                } else if (this.matrix[row][col + 1] !== 0 && this.matrix[row - 2][col] !== 0) {
+                    return [3, 5]
+                } else if (this.matrix[row][col + 1] !== 0 && this.matrix[row - 2][col] === 0) {
                     return [1, 3, 5]
+                } else if (this.matrix[row - 2][col] !== 0) {
+                    return [3, 5, 8]
                 } else {
                     return [1, 3, 5, 8]
                 }
             } else if (enemy[0] === row - 1 && enemy[1] === col - 3) {
                 if (this.matrix[row - 1][col - 2] !== 0 && this.matrix[row][col - 2] !== 0) {
                     return null
-                } else if (this.matrix[row - 1][col - 2] !== 0) {
+                } else if (this.matrix[row - 1][col - 2] !== 0 && this.matrix[row][col - 2] === 0) {
                     return [6]
-                } else if (this.matrix[row][col - 2] !== 0) {
+                } else if (this.matrix[row - 1][col - 1] !== 0 && this.matrix[row][col - 2] !== 0) {
                     return [1]
-                } else if (this.matrix[row - 1][col - 1] !== 0) {
+                } else if (this.matrix[row - 1][col - 1] !== 0 && this.matrix[row][col - 2] === 0) {
                     return [1, 6]
-                } else if (this.matrix[row - 1][col] !== 0) {
+                } else if (this.matrix[row - 1][col] !== 0 && this.matrix[row][col - 2] !== 0) {
+                    return [1, 2]
+                } else if (this.matrix[row - 1][col] !== 0 && this.matrix[row][col - 2] === 0) {
                     return [1, 2, 6]
+                } else if (this.matrix[row][col - 2] !== 0) {
+                    return [1, 2, 3]
                 } else {
                     return [1, 2, 3, 6]
                 }
@@ -963,28 +975,36 @@ export class PlayerChessman_1 extends Board {
             } else if (enemy[0] === row + 1 && enemy[1] === col - 3) {
                 if (this.matrix[row + 1][col - 2] !== 0 && this.matrix[row][col - 2] !== 0) {
                     return null
-                } else if (this.matrix[row + 1][col - 2] !== 0) {
+                } else if (this.matrix[row + 1][col - 2] !== 0 && this.matrix[row][col - 2] === 0) {
                     return [1]
-                } else if (this.matrix[row][col - 2] !== 0) {
+                } else if (this.matrix[row + 1][col - 1] !== 0 && this.matrix[row][col - 2] !== 0) {
                     return [6]
-                } else if (this.matrix[row + 1][col - 1] !== 0) {
+                } else if (this.matrix[row + 1][col - 1] !== 0 && this.matrix[row][col - 2] === 0) {
                     return [1, 6]
-                } else if (this.matrix[row + 1][col] !== 0) {
+                } else if (this.matrix[row + 1][col] !== 0 && this.matrix[row][col - 2] !== 0) {
+                    return [6, 7]
+                } else if (this.matrix[row + 1][col] !== 0 && this.matrix[row][col - 2] === 0) {
                     return [1, 6, 7]
+                } else if (this.matrix[row][col - 2] !== 0) {
+                    return [6, 7, 8]
                 } else {
-                    return [1, 3, 4, 6]
+                    return [1, 6, 7, 8]
                 }
             } else if (enemy[0] === row + 3 && enemy[1] === col - 1) {
                 if (this.matrix[row + 2][col - 1] !== 0 && this.matrix[row + 2][col] !== 0) {
                     return null
-                } else if (this.matrix[row + 2][col - 1] !== 0) {
+                } else if (this.matrix[row + 2][col - 1] !== 0 && this.matrix[row + 2][col] === 0) {
                     return [8]
-                } else if (this.matrix[row + 2][col] !== 0) {
+                } else if (this.matrix[row + 1][col - 1] !== 0 && this.matrix[row + 2][col] !== 0) {
                     return [6]
-                } else if (this.matrix[row + 1][col - 1] !== 0) {
+                } else if (this.matrix[row + 1][col - 1] !== 0 && this.matrix[row + 2][col] === 0) {
                     return [6, 8]
-                } else if (this.matrix[row][col - 1] !== 0) {
+                } else if (this.matrix[row][col - 1] !== 0 && this.matrix[row + 2][col] !== 0) {
+                    return [4, 6]
+                } else if (this.matrix[row][col - 1] !== 0 && this.matrix[row + 2][col] === 0) {
                     return [4, 6, 8]
+                } else if (this.matrix[row + 2][col] !== 0) {
+                    return [1, 4, 6]
                 } else {
                     return [1, 4, 6, 8]
                 }
@@ -999,28 +1019,36 @@ export class PlayerChessman_1 extends Board {
             } else if (enemy[0] === row + 3 && enemy[1] === col + 1) {
                 if (this.matrix[row + 2][col + 1] !== 0 && this.matrix[row + 2][col] !== 0) {
                     return null
-                } else if (this.matrix[row + 2][col + 1] !== 0) {
+                } else if (this.matrix[row + 2][col + 1] !== 0 && this.matrix[row + 2][col] === 0) {
                     return [6]
-                } else if (this.matrix[row + 2][col] !== 0) {
+                } else if (this.matrix[row + 1][col + 1] !== 0 && this.matrix[row + 2][col] !== 0) {
                     return [8]
-                } else if (this.matrix[row + 1][col + 1] !== 0) {
+                } else if (this.matrix[row + 1][col + 1] !== 0 && this.matrix[row + 2][col] === 0) {
                     return [6, 8]
-                } else if (this.matrix[row][col + 1] !== 0) {
+                } else if (this.matrix[row][col + 1] !== 0 && this.matrix[row + 2][col] !== 0) {
+                    return [5, 8]
+                } else if (this.matrix[row][col + 1] !== 0 && this.matrix[row + 2][col] === 0) {
                     return [5, 6, 8]
+                } else if (this.matrix[row + 2][col] !== 0) {
+                    return [3, 5, 8]
                 } else {
                     return [3, 5, 6, 8]
                 }
             } else if (enemy[0] === row - 1 && enemy[1] === col + 3) {
                 if (this.matrix[row - 1][col + 2] !== 0 && this.matrix[row][col + 2] !== 0) {
                     return null
-                } else if (this.matrix[row - 1][col + 2] !== 0) {
+                } else if (this.matrix[row - 1][col + 2] !== 0 && this.matrix[row][col + 2] === 0) {
                     return [8]
-                } else if (this.matrix[row + 2][col] !== 0) {
+                } else if (this.matrix[row - 1][col + 1] !== 0 && this.matrix[row][col + 2] !== 0) {
                     return [3]
-                } else if (this.matrix[row - 1][col + 1] !== 0) {
+                } else if (this.matrix[row - 1][col + 1] !== 0 && this.matrix[row][col + 2] === 0) {
                     return [3, 8]
-                } else if (this.matrix[row - 1][col] !== 0) {
+                } else if (this.matrix[row - 1][col] !== 0 && this.matrix[row][col + 2] !== 0) {
+                    return [2, 3]
+                } else if (this.matrix[row - 1][col] !== 0 && this.matrix[row][col + 2] === 0) {
                     return [2, 3, 8]
+                } else if (this.matrix[row][col + 2] !== 0) {
+                    return [1, 2, 3]
                 } else {
                     return [1, 2, 3, 8]
                 }
@@ -1035,14 +1063,18 @@ export class PlayerChessman_1 extends Board {
             } else if (enemy[0] === row + 1 && enemy[1] === col + 3) {
                 if (this.matrix[row + 1][col + 2] !== 0 && this.matrix[row][col + 2] !== 0) {
                     return null
-                } else if (this.matrix[row + 1][col + 2] !== 0) {
+                } else if (this.matrix[row + 1][col + 2] !== 0 && this.matrix[row][col + 2] === 0) {
                     return [3]
-                } else if (this.matrix[row + 2][col] !== 0) {
+                } else if (this.matrix[row + 1][col + 1] !== 0 && this.matrix[row][col + 2] !== 0) {
                     return [8]
-                } else if (this.matrix[row + 1][col + 1] !== 0) {
+                } else if (this.matrix[row + 1][col + 1] !== 0 && this.matrix[row][col + 2] === 0) {
                     return [3, 8]
-                } else if (this.matrix[row + 1][col] !== 0) {
+                } else if (this.matrix[row + 1][col] !== 0 && this.matrix[row][col + 2] !== 0) {
+                    return [7, 8]
+                } else if (this.matrix[row + 1][col] !== 0 && this.matrix[row][col + 2] === 0) {
                     return [3, 7, 8]
+                } else if (this.matrix[row][col + 2] !== 0) {
+                    return [6, 7, 8]
                 } else {
                     return [3, 6, 7, 8]
                 }
@@ -1817,7 +1849,7 @@ export class PlayerChessman_2 extends Board {
                 }
             }
             if (Object.keys(list1).length !== 0) {
-                check_box = {...list1}
+                check_box = { ...list1 }
             }
             if (encounter === 2) {
                 return [{}, true]
@@ -1938,15 +1970,15 @@ export class PlayerChessman_2 extends Board {
                 return [5, 7]
             } else if (enemy[0] === row + 2 && enemy[1] === col + 3) {
                 return [8]
-            } else if (enemy[0] === row - 3 && enemy[1] === col - 2) {
+            } else if (enemy[0] === row + 3 && enemy[1] === col - 2) {
                 return [6]
-            } else if (enemy[0] === row - 3 && enemy[1] === col - 1) {
+            } else if (enemy[0] === row + 3 && enemy[1] === col - 1) {
                 return [7]
-            } else if (enemy[0] === row - 3 && enemy[1] === col) {
+            } else if (enemy[0] === row + 3 && enemy[1] === col) {
                 return [6, 8]
-            } else if (enemy[0] === row - 3 && enemy[1] === col + 1) {
+            } else if (enemy[0] === row + 3 && enemy[1] === col + 1) {
                 return [7]
-            } else if (enemy[0] === row - 3 && enemy[1] === col + 2) {
+            } else if (enemy[0] === row + 3 && enemy[1] === col + 2) {
                 return [8]
             }
         } else if (this.matrix[enemy[0]][enemy[1]] === 3) {
@@ -2165,9 +2197,9 @@ export class PlayerChessman_2 extends Board {
             if (enemy[0] === row - 1 && enemy[1] === col - 1) {
                 if (this.matrix[row][col - 1] !== 0 && this.matrix[row - 1][col] !== 0) {
                     return [2, 4]
-                } else if (this.matrix[row - 1][col] !== 0) {
+                } else if (this.matrix[row][col - 1] === 0 && this.matrix[row - 1][col] !== 0) {
                     return [2, 4, 6]
-                } else if (this.matrix[row][col - 1] !== 0) {
+                } else if (this.matrix[row][col - 1] !== 0 && this.matrix[row - 1][col] === 0) {
                     return [2, 3, 4]
                 } else {
                     return [2, 3, 4, 6]
@@ -2177,9 +2209,9 @@ export class PlayerChessman_2 extends Board {
             } else if (enemy[0] === row - 1 && enemy[1] === col + 1) {
                 if (this.matrix[row][col + 1] !== 0 && this.matrix[row - 1][col] !== 0) {
                     return [2, 5]
-                } else if (this.matrix[row - 1][col] !== 0) {
+                } else if (this.matrix[row][col + 1] === 0 && this.matrix[row - 1][col] !== 0) {
                     return [2, 5, 8]
-                } else if (this.matrix[row][col + 1] !== 0) {
+                } else if (this.matrix[row][col + 1] !== 0 && this.matrix[row - 1][col] === 0) {
                     return [1, 2, 5]
                 } else {
                     return [1, 2, 5, 8]
@@ -2191,9 +2223,9 @@ export class PlayerChessman_2 extends Board {
             } else if (enemy[0] === row + 1 && enemy[1] === col - 1) {
                 if (this.matrix[row][col - 1] !== 0 && this.matrix[row + 1][col] !== 0) {
                     return [4, 7]
-                } else if (this.matrix[row + 1][col] !== 0) {
+                } else if (this.matrix[row][col - 1] === 0 && this.matrix[row + 1][col] !== 0) {
                     return [1, 4, 7]
-                } else if (this.matrix[row][col - 1] !== 0) {
+                } else if (this.matrix[row][col - 1] !== 0 && this.matrix[row + 1][col] === 0) {
                     return [4, 7, 8]
                 } else {
                     return [1, 4, 7, 8]
@@ -2203,9 +2235,9 @@ export class PlayerChessman_2 extends Board {
             } else if (enemy[0] === row + 1 && enemy[1] === col + 1) {
                 if (this.matrix[row][col + 1] !== 0 && this.matrix[row + 1][col] !== 0) {
                     return [5, 7]
-                } else if (this.matrix[row + 1][col] !== 0) {
+                } else if (this.matrix[row][col + 1] === 0 && this.matrix[row + 1][col] !== 0) {
                     return [3, 5, 7]
-                } else if (this.matrix[row][col + 1] !== 0) {
+                } else if (this.matrix[row][col + 1] !== 0 && this.matrix[row + 1][col] === 0) {
                     return [5, 6, 7]
                 } else {
                     return [3, 5, 6, 7]
@@ -2304,9 +2336,9 @@ export class PlayerChessman_2 extends Board {
             if (enemy[0] === row - 1 && enemy[1] === col - 1) {
                 if (this.matrix[row - 1][col] !== 0 && this.matrix[row][col - 1] !== 0) {
                     return [2, 4, 8]
-                } else if (this.matrix[row - 1][col] !== 0) {
+                } else if (this.matrix[row - 1][col] !== 0 && this.matrix[row][col - 1] === 0) {
                     return [2, 4, 6, 8]
-                } else if (this.matrix[row][col - 1] !== 0) {
+                } else if (this.matrix[row - 1][col] === 0 && this.matrix[row][col - 1] !== 0) {
                     return [2, 3, 4, 8]
                 } else {
                     return [2, 3, 4, 6, 8]
@@ -2316,9 +2348,9 @@ export class PlayerChessman_2 extends Board {
             } else if (enemy[0] === row - 1 && enemy[1] === col + 1) {
                 if (this.matrix[row - 1][col] !== 0 && this.matrix[row][col + 1] !== 0) {
                     return [2, 5, 6]
-                } else if (this.matrix[row - 1][col] !== 0) {
+                } else if (this.matrix[row - 1][col] !== 0 && this.matrix[row][col + 1] === 0) {
                     return [2, 5, 6, 8]
-                } else if (this.matrix[row][col - 1] !== 0) {
+                } else if (this.matrix[row - 1][col] === 0 && this.matrix[row][col + 1] !== 0) {
                     return [1, 2, 5, 6]
                 } else {
                     return [1, 2, 5, 6, 8]
@@ -2330,9 +2362,9 @@ export class PlayerChessman_2 extends Board {
             } else if (enemy[0] === row + 1 && enemy[1] === col - 1) {
                 if (this.matrix[row + 1][col] !== 0 && this.matrix[row][col - 1] !== 0) {
                     return [3, 4, 7]
-                } else if (this.matrix[row + 1][col] !== 0) {
+                } else if (this.matrix[row + 1][col] !== 0 && this.matrix[row][col - 1] === 0) {
                     return [1, 3, 4, 7]
-                } else if (this.matrix[row][col - 1] !== 0) {
+                } else if (this.matrix[row + 1][col] === 0 && this.matrix[row][col - 1] !== 0) {
                     return [3, 4, 7, 8]
                 } else {
                     return [1, 3, 4, 7, 8]
@@ -2342,9 +2374,9 @@ export class PlayerChessman_2 extends Board {
             } else if (enemy[0] === row + 1 && enemy[1] === col + 1) {
                 if (this.matrix[row + 1][col] !== 0 && this.matrix[row][col + 1] !== 0) {
                     return [1, 5, 7]
-                } else if (this.matrix[row + 1][col] !== 0) {
+                } else if (this.matrix[row + 1][col] !== 0 && this.matrix[row][col + 1] === 0) {
                     return [1, 3, 5, 7]
-                } else if (this.matrix[row][col + 1] !== 0) {
+                } else if (this.matrix[row + 1][col] === 0 && this.matrix[row][col + 1] !== 0) {
                     return [1, 5, 6, 7]
                 } else {
                     return [1, 3, 5, 6, 7]
@@ -2352,14 +2384,14 @@ export class PlayerChessman_2 extends Board {
             } else if (enemy[0] === row - 2 && enemy[1] === col - 1) {
                 if (this.matrix[row - 1][col - 1] !== 0 && this.matrix[row - 1][col] !== 0) {
                     return [1, 2]
+                } else if (this.matrix[row - 1][col - 1] !== 0 && this.matrix[row - 1][col] === 0) {
+                    return [1, 2, 5]
                 } else if (this.matrix[row][col - 1] !== 0 && this.matrix[row - 1][col] !== 0) {
                     return [1, 2, 4]
-                } else if (this.matrix[row - 1][col - 1] !== 0) {
-                    return [1, 2, 5]
-                } else if (this.matrix[row - 1][col] !== 0) {
-                    return [1, 2, 4, 6]
-                } else if (this.matrix[row][col - 1] !== 0) {
+                } else if (this.matrix[row][col - 1] !== 0 && this.matrix[row - 1][col] !== 0) {
                     return [1, 2, 4, 5]
+                } else if (this.matrix[row - 1][col] !== 0 && this.matrix[row][col - 1] === 0) {
+                    return [1, 2, 4, 6]
                 } else {
                     return [1, 2, 4, 5, 6]
                 }
@@ -2372,27 +2404,27 @@ export class PlayerChessman_2 extends Board {
             } else if (enemy[0] === row - 2 && enemy[1] === col + 1) {
                 if (this.matrix[row - 1][col + 1] !== 0 && this.matrix[row - 1][col] !== 0) {
                     return [2, 3]
+                } else if (this.matrix[row - 1][col + 1] !== 0 && this.matrix[row - 1][col] === 0) {
+                    return [2, 3, 4]
                 } else if (this.matrix[row][col + 1] !== 0 && this.matrix[row - 1][col] !== 0) {
                     return [2, 3, 5]
-                } else if (this.matrix[row - 1][col + 1] !== 0) {
-                    return [2, 3, 4]
-                } else if (this.matrix[row - 1][col] !== 0) {
-                    return [2, 3, 5, 8]
-                } else if (this.matrix[row][col + 1] !== 0) {
+                } else if (this.matrix[row][col + 1] !== 0 && this.matrix[row - 1][col] === 0) {
                     return [2, 3, 4, 5]
+                } else if (this.matrix[row - 1][col] !== 0 && this.matrix[row][col + 1] === 0) {
+                    return [2, 3, 5, 8]
                 } else {
                     return [2, 3, 4, 5, 8]
                 }
             } else if (enemy[0] === row - 1 && enemy[1] === col - 2) {
                 if (this.matrix[row - 1][col - 1] !== 0 && this.matrix[row][col - 1] !== 0) {
                     return [1, 4]
+                } else if (this.matrix[row - 1][col - 1] !== 0 && this.matrix[row][col - 1] === 0) {
+                    return [1, 4, 7]
                 } else if (this.matrix[row - 1][col] !== 0 && this.matrix[row][col - 1] !== 0) {
                     return [1, 2, 4]
-                } else if (this.matrix[row - 1][col - 1] !== 0) {
-                    return [1, 4, 7]
-                } else if (this.matrix[row - 1][col] !== 0) {
+                } else if (this.matrix[row - 1][col] !== 0 && this.matrix[row][col - 1] === 0) {
                     return [1, 2, 4, 7]
-                } else if (this.matrix[row][col - 1] !== 0) {
+                } else if (this.matrix[row][col - 1] !== 0 && this.matrix[row - 1][col] === 0) {
                     return [1, 2, 3, 4]
                 } else {
                     return [1, 2, 3, 4, 7]
@@ -2406,13 +2438,13 @@ export class PlayerChessman_2 extends Board {
             } else if (enemy[0] === row + 1 && enemy[1] === col - 2) {
                 if (this.matrix[row + 1][col - 1] !== 0 && this.matrix[row][col - 1] !== 0) {
                     return [4, 6]
+                } else if (this.matrix[row + 1][col - 1] !== 0 && this.matrix[row][col - 1] === 0) {
+                    return [2, 4, 6]
                 } else if (this.matrix[row + 1][col] !== 0 && this.matrix[row][col - 1] !== 0) {
                     return [4, 6, 7]
-                } else if (this.matrix[row + 1][col - 1] !== 0) {
-                    return [2, 4, 6]
-                } else if (this.matrix[row + 1][col] !== 0) {
+                } else if (this.matrix[row + 1][col] !== 0 && this.matrix[row][col - 1] === 0) {
                     return [2, 4, 6, 7]
-                } else if (this.matrix[row][col - 1] !== 0) {
+                } else if (this.matrix[row][col - 1] !== 0 && this.matrix[row + 1][col] === 0) {
                     return [4, 6, 7, 8]
                 } else {
                     return [2, 4, 6, 7, 8]
@@ -2420,13 +2452,13 @@ export class PlayerChessman_2 extends Board {
             } else if (enemy[0] === row + 2 && enemy[1] === col - 1) {
                 if (this.matrix[row + 1][col - 1] !== 0 && this.matrix[row + 1][col] !== 0) {
                     return [6, 7]
+                } else if (this.matrix[row + 1][col - 1] !== 0 && this.matrix[row + 1][col] === 0) {
+                    return [5, 6, 7]
                 } else if (this.matrix[row][col - 1] !== 0 && this.matrix[row + 1][col] !== 0) {
                     return [4, 6, 7]
-                } else if (this.matrix[row + 1][col - 1] !== 0) {
-                    return [5, 6, 7]
-                } else if (this.matrix[row + 1][col] !== 0) {
+                } else if (this.matrix[row][col - 1] === 0 && this.matrix[row + 1][col] !== 0) {
                     return [1, 4, 6, 7]
-                } else if (this.matrix[row][col - 1] !== 0) {
+                } else if (this.matrix[row][col - 1] !== 0 && this.matrix[row + 1][col] === 0) {
                     return [4, 5, 6, 7]
                 } else {
                     return [1, 4, 5, 6, 7]
@@ -2440,13 +2472,13 @@ export class PlayerChessman_2 extends Board {
             } else if (enemy[0] === row + 2 && enemy[1] === col + 1) {
                 if (this.matrix[row + 1][col + 1] !== 0 && this.matrix[row + 1][col] !== 0) {
                     return [7, 8]
+                } else if (this.matrix[row + 1][col + 1] !== 0 && this.matrix[row + 1][col] === 0) {
+                    return [4, 7, 8]
                 } else if (this.matrix[row][col + 1] !== 0 && this.matrix[row + 1][col] !== 0) {
                     return [5, 7, 8]
-                } else if (this.matrix[row + 1][col + 1] !== 0) {
-                    return [4, 7, 8]
-                } else if (this.matrix[row + 1][col] !== 0) {
+                } else if (this.matrix[row][col + 1] === 0 && this.matrix[row + 1][col] !== 0) {
                     return [3, 5, 7, 8]
-                } else if (this.matrix[row][col + 1] !== 0) {
+                } else if (this.matrix[row][col + 1] !== 0 && this.matrix[row + 1][col] === 0) {
                     return [4, 5, 7, 8]
                 } else {
                     return [3, 4, 5, 7, 8]
@@ -2454,13 +2486,13 @@ export class PlayerChessman_2 extends Board {
             } else if (enemy[0] === row - 1 && enemy[1] === col + 2) {
                 if (this.matrix[row - 1][col + 1] !== 0 && this.matrix[row][col + 1] !== 0) {
                     return [3, 5]
+                } else if (this.matrix[row - 1][col + 1] !== 0 && this.matrix[row][col + 1] === 0) {
+                    return [3, 5, 7]
                 } else if (this.matrix[row - 1][col] !== 0 && this.matrix[row][col + 1] !== 0) {
                     return [2, 3, 5]
-                } else if (this.matrix[row - 1][col + 1] !== 0) {
-                    return [3, 5, 7]
-                } else if (this.matrix[row - 1][col] !== 0) {
+                } else if (this.matrix[row - 1][col] !== 0 && this.matrix[row][col + 1] === 0) {
                     return [2, 3, 5, 7]
-                } else if (this.matrix[row][col + 1] !== 0) {
+                } else if (this.matrix[row - 1][col] === 0 && this.matrix[row][col + 1] !== 0) {
                     return [1, 2, 3, 5]
                 } else {
                     return [1, 2, 3, 5, 7]
@@ -2474,13 +2506,13 @@ export class PlayerChessman_2 extends Board {
             } else if (enemy[0] === row + 1 && enemy[1] === col + 2) {
                 if (this.matrix[row + 1][col + 1] !== 0 && this.matrix[row][col + 1] !== 0) {
                     return [5, 8]
+                } else if (this.matrix[row + 1][col + 1] !== 0 && this.matrix[row][col + 1] === 0) {
+                    return [2, 5, 8]
                 } else if (this.matrix[row + 1][col] !== 0 && this.matrix[row][col + 1] !== 0) {
                     return [5, 7, 8]
-                } else if (this.matrix[row + 1][col + 1] !== 0) {
-                    return [2, 5, 8]
-                } else if (this.matrix[row + 1][col] !== 0) {
+                } else if (this.matrix[row + 1][col] !== 0 && this.matrix[row][col + 1] === 0) {
                     return [2, 5, 7, 8]
-                } else if (this.matrix[row][col + 1] !== 0) {
+                } else if (this.matrix[row + 1][col] === 0 && this.matrix[row][col + 1] !== 0) {
                     return [5, 6, 7, 8]
                 } else {
                     return [2, 5, 6, 7, 8]
@@ -2488,14 +2520,18 @@ export class PlayerChessman_2 extends Board {
             } else if (enemy[0] === row - 3 && enemy[1] === col - 1) {
                 if (this.matrix[row - 2][col - 1] !== 0 && this.matrix[row - 2][col] !== 0) {
                     return null
-                } else if (this.matrix[row - 2][col - 1] !== 0) {
+                } else if (this.matrix[row - 2][col - 1] !== 0 && this.matrix[row - 2][col] === 0) {
                     return [3]
-                } else if (this.matrix[row - 2][col] !== 0) {
+                } else if (this.matrix[row - 1][col - 1] !== 0 && this.matrix[row - 2][col] !== 0) {
                     return [1]
-                } else if (this.matrix[row - 1][col - 1] !== 0) {
+                } else if (this.matrix[row - 1][col - 1] !== 0 && this.matrix[row - 2][col] === 0) {
                     return [1, 3]
-                } else if (this.matrix[row][col - 1] !== 0) {
+                } else if (this.matrix[row][col - 1] !== 0 && this.matrix[row - 2][col] !== 0) {
+                    return [1, 4]
+                } else if (this.matrix[row][col - 1] !== 0 && this.matrix[row - 2][col] === 0) {
                     return [1, 4, 3]
+                } else if (this.matrix[row - 2][col] !== 0) {
+                    return [1, 4, 6]
                 } else {
                     return [1, 3, 4, 6]
                 }
@@ -2510,28 +2546,36 @@ export class PlayerChessman_2 extends Board {
             } else if (enemy[0] === row - 3 && enemy[1] === col + 1) {
                 if (this.matrix[row - 2][col + 1] !== 0 && this.matrix[row - 2][col] !== 0) {
                     return null
-                } else if (this.matrix[row - 2][col + 1] !== 0) {
+                } else if (this.matrix[row - 2][col + 1] !== 0 && this.matrix[row - 2][col] === 0) {
                     return [1]
-                } else if (this.matrix[row - 2][col] !== 0) {
+                } else if (this.matrix[row - 1][col + 1] !== 0 && this.matrix[row - 2][col] !== 0) {
                     return [3]
-                } else if (this.matrix[row - 1][col + 1] !== 0) {
+                } else if (this.matrix[row - 1][col + 1] !== 0 && this.matrix[row - 2][col] === 0) {
                     return [1, 3]
-                } else if (this.matrix[row][col + 1] !== 0) {
+                } else if (this.matrix[row][col + 1] !== 0 && this.matrix[row - 2][col] !== 0) {
+                    return [3, 5]
+                } else if (this.matrix[row][col + 1] !== 0 && this.matrix[row - 2][col] === 0) {
                     return [1, 3, 5]
+                } else if (this.matrix[row - 2][col] !== 0) {
+                    return [3, 5, 8]
                 } else {
                     return [1, 3, 5, 8]
                 }
             } else if (enemy[0] === row - 1 && enemy[1] === col - 3) {
                 if (this.matrix[row - 1][col - 2] !== 0 && this.matrix[row][col - 2] !== 0) {
                     return null
-                } else if (this.matrix[row - 1][col - 2] !== 0) {
+                } else if (this.matrix[row - 1][col - 2] !== 0 && this.matrix[row][col - 2] === 0) {
                     return [6]
-                } else if (this.matrix[row][col - 2] !== 0) {
+                } else if (this.matrix[row - 1][col - 1] !== 0 && this.matrix[row][col - 2] !== 0) {
                     return [1]
-                } else if (this.matrix[row - 1][col - 1] !== 0) {
+                } else if (this.matrix[row - 1][col - 1] !== 0 && this.matrix[row][col - 2] === 0) {
                     return [1, 6]
-                } else if (this.matrix[row - 1][col] !== 0) {
+                } else if (this.matrix[row - 1][col] !== 0 && this.matrix[row][col - 2] !== 0) {
+                    return [1, 2]
+                } else if (this.matrix[row - 1][col] !== 0 && this.matrix[row][col - 2] === 0) {
                     return [1, 2, 6]
+                } else if (this.matrix[row][col - 2] !== 0) {
+                    return [1, 2, 3]
                 } else {
                     return [1, 2, 3, 6]
                 }
@@ -2546,28 +2590,36 @@ export class PlayerChessman_2 extends Board {
             } else if (enemy[0] === row + 1 && enemy[1] === col - 3) {
                 if (this.matrix[row + 1][col - 2] !== 0 && this.matrix[row][col - 2] !== 0) {
                     return null
-                } else if (this.matrix[row + 1][col - 2] !== 0) {
+                } else if (this.matrix[row + 1][col - 2] !== 0 && this.matrix[row][col - 2] === 0) {
                     return [1]
-                } else if (this.matrix[row][col - 2] !== 0) {
+                } else if (this.matrix[row + 1][col - 1] !== 0 && this.matrix[row][col - 2] !== 0) {
                     return [6]
-                } else if (this.matrix[row + 1][col - 1] !== 0) {
+                } else if (this.matrix[row + 1][col - 1] !== 0 && this.matrix[row][col - 2] === 0) {
                     return [1, 6]
-                } else if (this.matrix[row + 1][col] !== 0) {
+                } else if (this.matrix[row + 1][col] !== 0 && this.matrix[row][col - 2] !== 0) {
+                    return [6, 7]
+                } else if (this.matrix[row + 1][col] !== 0 && this.matrix[row][col - 2] === 0) {
                     return [1, 6, 7]
+                } else if (this.matrix[row][col - 2] !== 0) {
+                    return [6, 7, 8]
                 } else {
-                    return [1, 3, 4, 6]
+                    return [1, 6, 7, 8]
                 }
             } else if (enemy[0] === row + 3 && enemy[1] === col - 1) {
                 if (this.matrix[row + 2][col - 1] !== 0 && this.matrix[row + 2][col] !== 0) {
                     return null
-                } else if (this.matrix[row + 2][col - 1] !== 0) {
+                } else if (this.matrix[row + 2][col - 1] !== 0 && this.matrix[row + 2][col] === 0) {
                     return [8]
-                } else if (this.matrix[row + 2][col] !== 0) {
+                } else if (this.matrix[row + 1][col - 1] !== 0 && this.matrix[row + 2][col] !== 0) {
                     return [6]
-                } else if (this.matrix[row + 1][col - 1] !== 0) {
+                } else if (this.matrix[row + 1][col - 1] !== 0 && this.matrix[row + 2][col] === 0) {
                     return [6, 8]
-                } else if (this.matrix[row][col - 1] !== 0) {
+                } else if (this.matrix[row][col - 1] !== 0 && this.matrix[row + 2][col] !== 0) {
+                    return [4, 6]
+                } else if (this.matrix[row][col - 1] !== 0 && this.matrix[row + 2][col] === 0) {
                     return [4, 6, 8]
+                } else if (this.matrix[row + 2][col] !== 0) {
+                    return [1, 4, 6]
                 } else {
                     return [1, 4, 6, 8]
                 }
@@ -2582,28 +2634,36 @@ export class PlayerChessman_2 extends Board {
             } else if (enemy[0] === row + 3 && enemy[1] === col + 1) {
                 if (this.matrix[row + 2][col + 1] !== 0 && this.matrix[row + 2][col] !== 0) {
                     return null
-                } else if (this.matrix[row + 2][col + 1] !== 0) {
+                } else if (this.matrix[row + 2][col + 1] !== 0 && this.matrix[row + 2][col] === 0) {
                     return [6]
-                } else if (this.matrix[row + 2][col] !== 0) {
+                } else if (this.matrix[row + 1][col + 1] !== 0 && this.matrix[row + 2][col] !== 0) {
                     return [8]
-                } else if (this.matrix[row + 1][col + 1] !== 0) {
+                } else if (this.matrix[row + 1][col + 1] !== 0 && this.matrix[row + 2][col] === 0) {
                     return [6, 8]
-                } else if (this.matrix[row][col + 1] !== 0) {
+                } else if (this.matrix[row][col + 1] !== 0 && this.matrix[row + 2][col] !== 0) {
+                    return [5, 8]
+                } else if (this.matrix[row][col + 1] !== 0 && this.matrix[row + 2][col] === 0) {
                     return [5, 6, 8]
+                } else if (this.matrix[row + 2][col] !== 0) {
+                    return [3, 5, 8]
                 } else {
                     return [3, 5, 6, 8]
                 }
             } else if (enemy[0] === row - 1 && enemy[1] === col + 3) {
                 if (this.matrix[row - 1][col + 2] !== 0 && this.matrix[row][col + 2] !== 0) {
                     return null
-                } else if (this.matrix[row - 1][col + 2] !== 0) {
+                } else if (this.matrix[row - 1][col + 2] !== 0 && this.matrix[row][col + 2] === 0) {
                     return [8]
-                } else if (this.matrix[row + 2][col] !== 0) {
+                } else if (this.matrix[row - 1][col + 1] !== 0 && this.matrix[row][col + 2] !== 0) {
                     return [3]
-                } else if (this.matrix[row - 1][col + 1] !== 0) {
+                } else if (this.matrix[row - 1][col + 1] !== 0 && this.matrix[row][col + 2] === 0) {
                     return [3, 8]
-                } else if (this.matrix[row - 1][col] !== 0) {
+                } else if (this.matrix[row - 1][col] !== 0 && this.matrix[row][col + 2] !== 0) {
+                    return [2, 3]
+                } else if (this.matrix[row - 1][col] !== 0 && this.matrix[row][col + 2] === 0) {
                     return [2, 3, 8]
+                } else if (this.matrix[row][col + 2] !== 0) {
+                    return [1, 2, 3]
                 } else {
                     return [1, 2, 3, 8]
                 }
@@ -2618,14 +2678,18 @@ export class PlayerChessman_2 extends Board {
             } else if (enemy[0] === row + 1 && enemy[1] === col + 3) {
                 if (this.matrix[row + 1][col + 2] !== 0 && this.matrix[row][col + 2] !== 0) {
                     return null
-                } else if (this.matrix[row + 1][col + 2] !== 0) {
+                } else if (this.matrix[row + 1][col + 2] !== 0 && this.matrix[row][col + 2] === 0) {
                     return [3]
-                } else if (this.matrix[row + 2][col] !== 0) {
+                } else if (this.matrix[row + 1][col + 1] !== 0 && this.matrix[row][col + 2] !== 0) {
                     return [8]
-                } else if (this.matrix[row + 1][col + 1] !== 0) {
+                } else if (this.matrix[row + 1][col + 1] !== 0 && this.matrix[row][col + 2] === 0) {
                     return [3, 8]
-                } else if (this.matrix[row + 1][col] !== 0) {
+                } else if (this.matrix[row + 1][col] !== 0 && this.matrix[row][col + 2] !== 0) {
+                    return [7, 8]
+                } else if (this.matrix[row + 1][col] !== 0 && this.matrix[row][col + 2] === 0) {
                     return [3, 7, 8]
+                } else if (this.matrix[row][col + 2] !== 0) {
+                    return [6, 7, 8]
                 } else {
                     return [3, 6, 7, 8]
                 }
